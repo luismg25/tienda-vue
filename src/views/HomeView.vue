@@ -1,24 +1,27 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { getProducts } from '@/services/productService'
+import TarjetaProducto from '@/components/TarjetaProducto.vue'
 
+// Categorías con su icono
 const categorias = ref([
-  { id: 1, nombre: 'SUVs', icono: 'mdi-car-estate' },
-  { id: 2, nombre: 'Deportivos', icono: 'mdi-car-sports' },
-  { id: 3, nombre: 'Todoterrenos', icono: 'mdi-terrain' },
-  { id: 4, nombre: 'Compactos', icono: 'mdi-car-hatchback' }
+  { id: 1, nombre: 'SUVs',          icono: 'mdi-car-estate' },
+  { id: 2, nombre: 'Deportivos',    icono: 'mdi-car-sports' },
+  { id: 3, nombre: 'Todoterrenos',  icono: 'mdi-terrain' },
+  { id: 4, nombre: 'Compactos',     icono: 'mdi-car-hatchback' }
 ])
 
-// Se cargan los 4 primeros coches para destacados
+// Se cargan 4 coches aleatorios para la sección de destacados
 const vehiculosDestacados = ref([])
 onMounted(async () => {
   const todos = await getProducts()
-  vehiculosDestacados.value = todos.slice(0, 4)
+  vehiculosDestacados.value = [...todos].sort(() => Math.random() - 0.5).slice(0, 4)
 })
 </script>
 
 <template>
   <v-container fluid class="pa-0">
+
     <!-- HERO -->
     <v-sheet color="blue-grey-darken-3" class="d-flex align-center justify-center text-center py-16 px-4">
       <div>
@@ -31,6 +34,7 @@ onMounted(async () => {
     </v-sheet>
 
     <v-container class="py-12">
+
       <!-- CATEGORÍAS -->
       <h2 class="text-h4 font-weight-bold mb-8 text-center">Nuestras Categorías</h2>
       <div class="d-flex flex-wrap justify-center ga-6 mb-16">
@@ -46,30 +50,16 @@ onMounted(async () => {
         </v-card>
       </div>
 
-      <!-- DESTACADO -->
+      <!-- DESTACADOS -->
       <h2 class="text-h4 font-weight-bold mb-8 text-center">Novedades Destacadas</h2>
       <div class="d-flex flex-wrap justify-center ga-6">
-        <v-card
+        <TarjetaProducto
             v-for="coche in vehiculosDestacados"
             :key="coche.id"
-            class="product-card d-flex flex-column shadow-sm"
-        >
-          <v-img :src="coche.imagen" height="200" contain></v-img>
-
-          <v-card-item>
-            <v-card-title class="text-h6">{{ coche.marca }} {{ coche.modelo }}</v-card-title>
-            <v-card-subtitle class="text-primary font-weight-bold text-h6 mt-2">
-              {{ coche.precio.toLocaleString() }} €
-            </v-card-subtitle>
-          </v-card-item>
-
-          <v-spacer></v-spacer>
-
-          <v-card-actions class="pa-4">
-            <v-btn color="primary" variant="elevated" block>Ver detalles</v-btn>
-          </v-card-actions>
-        </v-card>
+            :coche="coche"
+        />
       </div>
+
     </v-container>
   </v-container>
 </template>
@@ -79,33 +69,15 @@ onMounted(async () => {
   color: #42b883;
 }
 
-/* Ancho fijo para que no se estrechen */
 .category-card {
   width: 250px;
   transition: transform 0.2s;
 }
-
-.product-card {
-  width: 300px;
-  min-height: 400px;
-}
-
-.product-card .v-img {
-  width: 100%;
-  max-height: 200px;
-  object-fit: contain;
-}
-
-/* Espaciado entre elementos */
-.ga-6 {
-  gap: 24px;
-}
-
-.shadow-sm {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
-}
-
 .category-card:hover {
   transform: translateY(-5px);
+}
+
+.ga-6 {
+  gap: 24px;
 }
 </style>

@@ -8,26 +8,26 @@ const props = defineProps({
   }
 })
 
-// Los dos campos calculados
+// Precio con IVA
 const precioConIva = computed(() => {
   const total = props.coche.precio * 1.21
   return total.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
 })
 
+// Precio financiado
 const precioFinanciado = computed(() => {
   const conDescuento = props.coche.precio * 0.90
   return conDescuento.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
 })
+
+const emit = defineEmits(['añadir-favorito'])
 </script>
 
 <template>
-  <v-card class="product-card d-flex flex-column shadow-sm h-100">
-    <v-img
-        :src="coche.imagen"
-        height="200"
-        contain
-        class="bg-grey-lighten-3"
-    ></v-img>
+  <v-card class="product-card d-flex flex-column h-100">
+
+    <!-- Imagen -->
+    <v-img :src="coche.imagen" height="200" contain class="bg-white"></v-img>
 
     <v-card-item class="pb-2">
       <div class="text-overline text-primary mb-1">{{ coche.categoria }}</div>
@@ -44,10 +44,11 @@ const precioFinanciado = computed(() => {
         </v-chip>
       </div>
 
-      <!-- Precios -->
+      <!-- Precios calculados -->
       <div class="mt-4">
         <div class="text-h5 font-weight-bold text-primary">
-          {{ precioConIva }} <span class="text-caption text-grey font-weight-regular">(IVA incl.)</span>
+          {{ precioConIva }}
+          <span class="text-caption text-grey font-weight-regular">(IVA incl.)</span>
         </div>
         <div class="text-body-2 text-green-darken-2 font-weight-medium mt-1">
           <v-icon size="16" start>mdi-brightness-percent</v-icon>
@@ -58,12 +59,26 @@ const precioFinanciado = computed(() => {
 
     <v-spacer></v-spacer>
 
-    <v-card-actions class="pa-4 border-top">
-      <!-- Este botón no hace nada aún -->
-      <v-btn color="primary" variant="elevated" prepend-icon="mdi-heart-outline" block>
-        Añadir a Favoritos
+    <!-- Botones de acción -->
+    <v-card-actions class="justify-center pa-4 border-top ga-3">
+      <v-btn
+          color="blue-grey"
+          variant="outlined"
+          prepend-icon="mdi-eye-outline"
+          :to="`/catalogo/${coche.id}`"
+      >
+        Ver detalle
+      </v-btn>
+      <v-btn
+          color="primary"
+          variant="elevated"
+          prepend-icon="mdi-heart-outline"
+          @click="emit('añadir-favorito', coche)"
+      >
+        Favoritos
       </v-btn>
     </v-card-actions>
+
   </v-card>
 </template>
 
@@ -76,10 +91,11 @@ const precioFinanciado = computed(() => {
 .product-card:hover {
   transform: translateY(-5px);
 }
-.shadow-sm {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
-}
 .border-top {
   border-top: 1px solid #eeeeee;
+}
+
+.ga-3 {
+  gap: 12px;
 }
 </style>

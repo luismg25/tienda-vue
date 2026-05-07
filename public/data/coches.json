@@ -7,7 +7,7 @@
     "precio": 32000,
     "motor": "Gasolina",
     "año_fabricacion": 2024,
-    "color": "Blanco Puro",
+    "color": "Blanco",
     "dimensiones": "4284 x 1789 x 1491 mm",
     "num_puertas": 5,
     "imagen": "https://assets.volkswagen.com/is/image/volkswagenag/golf%20cuadrado?Zml0PWNyb3AsMSZmbXQ9cG5nLWFscGhhJndpZD02MzgmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmZjYwNA=="
@@ -20,7 +20,7 @@
     "precio": 29500,
     "motor": "Híbrido",
     "año_fabricacion": 2024,
-    "color": "Plata Metalizado",
+    "color": "Gris",
     "dimensiones": "4370 x 1790 x 1460 mm",
     "num_puertas": 5,
     "imagen": "https://www.toyota-canarias.es/sites/default/files/2025-04/Corolla%20HB%20Aliso.png"
@@ -33,7 +33,7 @@
     "precio": 27800,
     "motor": "Híbrido Enchufable",
     "año_fabricacion": 2023,
-    "color": "Rojo Desire",
+    "color": "Rojo",
     "dimensiones": "4368 x 1799 x 1456 mm",
     "num_puertas": 5,
     "imagen": "https://fotos.quecochemecompro.com/seat-leon-hibrido/originales/SEAT-LEON-2026-5HA_45.JPG"
@@ -46,7 +46,7 @@
     "precio": 34000,
     "motor": "Híbrido",
     "año_fabricacion": 2023,
-    "color": "Gris Sonic",
+    "color": "Gris",
     "dimensiones": "4551 x 1802 x 1408 mm",
     "num_puertas": 5,
     "imagen": "https://m.atcdn.co.uk/vms/media/b8d5bfb0e5c346d6a9043a4940d21763.jpg"
@@ -59,7 +59,7 @@
     "precio": 38000,
     "motor": "Eléctrico",
     "año_fabricacion": 2024,
-    "color": "Azul Nocturno",
+    "color": "Azul",
     "dimensiones": "4199 x 1768 x 1505 mm",
     "num_puertas": 5,
     "imagen": "https://agenciauto.com/wp-content/uploads/2023/06/bccd134571.webp"
@@ -72,7 +72,7 @@
     "precio": 35500,
     "motor": "Híbrido",
     "año_fabricacion": 2024,
-    "color": "Negro Fantasma",
+    "color": "Negro",
     "dimensiones": "4500 x 1865 x 1650 mm",
     "num_puertas": 5,
     "imagen": "https://www.hyundai.es/widget/opiniones/assets/images/model.png"
@@ -85,7 +85,7 @@
     "precio": 42990,
     "motor": "Eléctrico",
     "año_fabricacion": 2024,
-    "color": "Blanco Perla",
+    "color": "Blanco",
     "dimensiones": "4751 x 1921 x 1624 mm",
     "num_puertas": 5,
     "imagen": "https://www.km77.com/media/fotos/tesla_model_y_2021_model_y_7105_1.jpg"
@@ -98,7 +98,7 @@
     "precio": 31000,
     "motor": "Gasolina MHEV",
     "año_fabricacion": 2023,
-    "color": "Gris Cerámico",
+    "color": "Gris",
     "dimensiones": "4425 x 1835 x 1625 mm",
     "num_puertas": 5,
     "imagen": "https://media.carnovo.com/images/stock/6b8af033-bf13-4c23-bb88-41636a5e2ce8/30c9ff9fb2a25b6fbfcc4d7047dc7a78.jpg"
@@ -111,7 +111,7 @@
     "precio": 33400,
     "motor": "Híbrido",
     "año_fabricacion": 2023,
-    "color": "Azul Vértigo",
+    "color": "Azul",
     "dimensiones": "4447 x 1841 x 1620 mm",
     "num_puertas": 5,
     "imagen": "https://a.ccdn.es/cnet/vehicles/19849275/b664db06-53e0-4202-92d2-eb60c6ac0b6b.jpg/560x421cut/"
@@ -124,7 +124,7 @@
     "precio": 32500,
     "motor": "Diésel",
     "año_fabricacion": 2024,
-    "color": "Verde Selva",
+    "color": "Verde",
     "dimensiones": "4515 x 1865 x 1645 mm",
     "num_puertas": 5,
     "imagen": "https://www.grupogamboa.com/img/gama/kia/sportage/340e138f-41fd-4f21-9d4f-4afb6f94a6de.png"
@@ -137,10 +137,10 @@
     "precio": 140000,
     "motor": "Gasolina",
     "año_fabricacion": 2024,
-    "color": "Rojo Guardia",
+    "color": "Rojo",
     "dimensiones": "4519 x 1852 x 1298 mm",
     "num_puertas": 2,
-    "imagen": "https://p.turbosquid.com/ts-thumb/Xo/1rw2ga/v2/porsche911_carreragts_2024_00/jpg/1776295216/1920x1080/fit_q87/b13f2a7a05a53d8bfd4f77c0df4293705bff2699/porsche911_carreragts_2024_00.jpg"
+    "imagen": "https://cka-dash.s3.amazonaws.com/035-0523-POT3663/model1.png"
   },
   {
     "id": 12,
@@ -150,7 +150,7 @@
     "precio": 62000,
     "motor": "Gasolina",
     "año_fabricacion": 2023,
-    "color": "Rojo Race",
+    "color": "Rojo",
     "dimensiones": "4784 x 1916 x 1381 mm",
     "num_puertas": 2,
     "imagen": "https://www.super-hobby.es/zdjecia/0/3/0/37297_zrzut-ekranu-2021-01-29-o-16-21-12.png"
@@ -163,7 +163,7 @@
     "precio": 32000,
     "motor": "Gasolina",
     "año_fabricacion": 2024,
-    "color": "Soul Red Crystal",
+    "color": "Rojo",
     "dimensiones": "3915 x 1735 x 1225 mm",
     "num_puertas": 2,
     "imagen": "https://www.jimshorkeymazda.com/static/brand-mazda/vehicle/2022/Mazda/MX-5-Miata-RF/MRP/Selector/2021-mx5-rf-club-soul-red-crystal.png"
@@ -176,7 +176,7 @@
     "precio": 110000,
     "motor": "Eléctrico",
     "año_fabricacion": 2024,
-    "color": "Gris Daytona",
+    "color": "Gris",
     "dimensiones": "4989 x 1964 x 1413 mm",
     "num_puertas": 4,
     "imagen": "https://cdn-datak.motork.net/configurator-imgs/cars/fr/800/AUDI/E-TRON-GT/44683_BERLINE-4-PORTES/audi-s-etron-gt.png"
@@ -189,9 +189,9 @@
     "precio": 125000,
     "motor": "Gasolina",
     "año_fabricacion": 2024,
-    "color": "Amarillo Sao Paulo",
+    "color": "Amarillo",
     "dimensiones": "4794 x 1887 x 1393 mm",
     "num_puertas": 2,
-    "imagen": "https://www.shutterstock.com/image-vector/icon-logo-sign-art-sedan-260nw-2517917423.jpg"
+    "imagen": "https://images.carprices.com/pricebooks_data/usa/colorized/2024/BMW/View2/M4_Competition_Coupe/xDrive/24DC_C4H.png"
   }
 ]

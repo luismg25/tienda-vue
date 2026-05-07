@@ -7,6 +7,7 @@ const router = createRouter({
     routes: [
         { path: '/', name: 'home', component: HomeView },
         { path: '/catalogo', name: 'catalogo', component: CatalogoView },
+        { path: '/catalogo/:id', name: 'detalle', component: () => import('../views/CocheDetalleView.vue') },
 
         // Aún no implementadas
         { path: '/contacto', name: 'contacto', component: () => import('../views/HomeView.vue') },
