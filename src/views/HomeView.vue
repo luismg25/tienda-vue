@@ -5,12 +5,17 @@ import { getProducts } from '@/services/productService'
 import SelectorCategoria from '@/components/SelectorCategoria.vue'
 import TableroProductos  from '@/components/TableroProductos.vue'
 
-// Se cargan 4 coches aleatorios para la sección de destacados
+const router = useRouter()
+
 const vehiculosDestacados = ref([])
 onMounted(async () => {
   const todos = await getProducts()
   vehiculosDestacados.value = [...todos].sort(() => Math.random() - 0.5).slice(0, 4)
 })
+
+function irACategoria(nombreCategoria) {
+  router.push({ path: '/catalogo', query: { categoria: nombreCategoria } })
+}
 </script>
 
 <template>
