@@ -1,0 +1,6 @@
+[
+  { "id": 1, "nombre": "SUVs",         "icono": "mdi-car-estate"   },
+  { "id": 2, "nombre": "Deportivos",   "icono": "mdi-car-sports"   },
+  { "id": 3, "nombre": "Todoterrenos", "icono": "mdi-terrain"      },
+  { "id": 4, "nombre": "Compactos",    "icono": "mdi-car-hatchback"}
+]

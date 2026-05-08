@@ -15,7 +15,7 @@ const props = defineProps({
   // Precio máximo posible del conjunto de datos actual
   precioMaximoGlobal: {
     type: Number,
-    default: 150000
+    default: 200000
   }
 })
 
