@@ -14,7 +14,6 @@ const props = defineProps({
 
 const emit = defineEmits(['filtros-cambiados'])
 
-// Tipos de motor agrupados por etiqueta
 const GRUPOS_MOTOR = [
   { label: 'Eléctrico',  valores: ['Eléctrico'] },
   { label: 'Híbrido',    valores: ['Híbrido', 'Híbrido Enchufable'] },
@@ -23,7 +22,6 @@ const GRUPOS_MOTOR = [
 
 const COLORES_DISPONIBLES = ['Amarillo', 'Azul', 'Blanco', 'Gris', 'Negro', 'Rojo', 'Verde']
 
-// Color visual para cada chip
 const COLOR_MAP = {
   Amarillo: '#F9A825',
   Azul:     '#1E88E5',
@@ -35,12 +33,13 @@ const COLOR_MAP = {
 }
 
 // Estado interno
-const searchQuery      = ref('')
-const marcaSelected    = ref('Todas')
-const precioMaximo     = ref(props.precioMaximoGlobal)
-const ordenSelected    = ref('ninguno')
-const motoresActivos   = ref(GRUPOS_MOTOR.map(g => g.label))     // todos marcados
-const coloresActivos   = ref([...COLORES_DISPONIBLES])            // todos marcados
+const searchQuery    = ref('')
+const marcaSelected  = ref('Todas')
+const precioMaximo   = ref(props.precioMaximoGlobal)
+const ordenSelected  = ref('ninguno')
+const motoresActivos = ref(GRUPOS_MOTOR.map(g => g.label))
+// null = sin filtro de color (todos); array vacío no se usa
+const coloresActivos = ref(null)
 
 const opcionesOrden = [
   { title: 'Sin ordenar',           value: 'ninguno'   },
@@ -50,21 +49,41 @@ const opcionesOrden = [
   { title: 'Año: más antiguo',      value: 'añoAsc'    },
 ]
 
+function toggleColor(color) {
+  if (coloresActivos.value === null) {
+    // Primer click: activa solo ese color
+    coloresActivos.value = [color]
+  } else if (coloresActivos.value.includes(color)) {
+    const nuevos = coloresActivos.value.filter(c => c !== color)
+    // Si quedan 0 seleccionados, volvemos a "todos"
+    coloresActivos.value = nuevos.length === 0 ? null : nuevos
+  } else {
+    coloresActivos.value = [...coloresActivos.value, color]
+  }
+}
+
+function activarTodosColores() {
+  coloresActivos.value = null
+}
+
+function isColorActivo(color) {
+  return coloresActivos.value === null || coloresActivos.value.includes(color)
+}
+
 watch(
     [searchQuery, marcaSelected, precioMaximo, ordenSelected, motoresActivos, coloresActivos],
     () => {
-      // Expandir etiquetas de motor a los valores reales del JSON
       const valoresMotor = GRUPOS_MOTOR
           .filter(g => motoresActivos.value.includes(g.label))
           .flatMap(g => g.valores)
 
       emit('filtros-cambiados', {
-        searchQuery:   searchQuery.value,
-        marca:         marcaSelected.value,
-        precioMaximo:  precioMaximo.value,
-        orden:         ordenSelected.value,
-        motores:       valoresMotor,
-        colores:       [...coloresActivos.value],
+        searchQuery:  searchQuery.value,
+        marca:        marcaSelected.value,
+        precioMaximo: precioMaximo.value,
+        orden:        ordenSelected.value,
+        motores:      valoresMotor,
+        colores:      coloresActivos.value, // null = sin filtro
       })
     },
     { deep: true }
@@ -76,7 +95,7 @@ function limpiar() {
   precioMaximo.value   = props.precioMaximoGlobal
   ordenSelected.value  = 'ninguno'
   motoresActivos.value = GRUPOS_MOTOR.map(g => g.label)
-  coloresActivos.value = [...COLORES_DISPONIBLES]
+  coloresActivos.value = null
 }
 
 defineExpose({ limpiar })
@@ -84,10 +103,6 @@ defineExpose({ limpiar })
 
 <template>
   <div>
-    <h3 class="text-h6 font-weight-bold mb-6 d-flex align-center">
-      <v-icon start color="primary">mdi-filter-variant</v-icon>
-      Filtros
-    </h3>
 
     <!-- Búsqueda por texto -->
     <v-text-field
@@ -125,20 +140,8 @@ defineExpose({ limpiar })
         class="mb-6"
     />
 
-    <!-- Ordenación -->
-    <v-select
-        v-model="ordenSelected"
-        :items="opcionesOrden"
-        item-title="title"
-        item-value="value"
-        label="Ordenar por"
-        variant="outlined"
-        density="comfortable"
-        class="mb-6"
-    />
-
     <!-- Tipo de motor -->
-    <div class="text-subtitle-2 text-grey-darken-2 mb-2">Tipo de motor</div>
+    <div class="text-subtitle-2 text-grey-darken-2 mb-1">Tipo de motor</div>
     <div class="d-flex flex-column mb-6">
       <v-checkbox
           v-for="grupo in GRUPOS_MOTOR"
@@ -154,25 +157,50 @@ defineExpose({ limpiar })
 
     <!-- Color -->
     <div class="text-subtitle-2 text-grey-darken-2 mb-3">Color</div>
-    <div class="d-flex flex-wrap ga-2 mb-6">
+    <div class="color-grid mb-6">
+      <!-- Colores -->
       <div
           v-for="color in COLORES_DISPONIBLES"
           :key="color"
           class="color-chip"
-          :class="{ 'color-chip--active': coloresActivos.includes(color) }"
+          :class="{ 'color-chip--active': isColorActivo(color), 'color-chip--dim': !isColorActivo(color) }"
           :style="{ backgroundColor: COLOR_MAP[color] }"
           :title="color"
-          @click="
-          coloresActivos.includes(color)
-            ? coloresActivos.splice(coloresActivos.indexOf(color), 1)
-            : coloresActivos.push(color)
-        "
+          @click="toggleColor(color)"
       >
-        <v-icon v-if="coloresActivos.includes(color)" size="16" :color="color === 'Blanco' || color === 'Amarillo' ? 'black' : 'white'">
+        <v-icon
+            v-if="isColorActivo(color) && coloresActivos !== null"
+            size="16"
+            :color="color === 'Blanco' || color === 'Amarillo' ? 'black' : 'white'"
+        >
           mdi-check
         </v-icon>
       </div>
+
+      <!-- Opción "Todos" -->
+      <div
+          class="color-chip color-chip--todos"
+          :class="{ 'color-chip--todos-active': coloresActivos === null }"
+          title="Todos los colores"
+          @click="activarTodosColores"
+      >
+        <v-icon size="18" :color="coloresActivos === null ? 'white' : 'grey-darken-1'">
+          mdi-all-inclusive
+        </v-icon>
+      </div>
     </div>
+
+    <!-- Ordenación -->
+    <v-select
+        v-model="ordenSelected"
+        :items="opcionesOrden"
+        item-title="title"
+        item-value="value"
+        label="Ordenar por"
+        variant="outlined"
+        density="comfortable"
+        class="mb-6"
+    />
 
     <!-- Limpiar filtros -->
     <v-btn
@@ -188,7 +216,11 @@ defineExpose({ limpiar })
 </template>
 
 <style scoped>
-.ga-2 { gap: 8px; }
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 36px);
+  gap: 10px;
+}
 
 .color-chip {
   width: 36px;
@@ -199,7 +231,7 @@ defineExpose({ limpiar })
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s, border-color 0.15s;
+  transition: transform 0.15s, border-color 0.15s, opacity 0.15s;
   box-shadow: 0 1px 3px rgba(0,0,0,0.3);
 }
 .color-chip:hover {
@@ -207,5 +239,15 @@ defineExpose({ limpiar })
 }
 .color-chip--active {
   border-color: #1565C0;
+}
+.color-chip--dim {
+  opacity: 0.3;
+}
+.color-chip--todos {
+  background-color: #ECEFF1;
+}
+.color-chip--todos-active {
+  border-color: #1565C0;
+  background-color: #1E88E5;
 }
 </style>
