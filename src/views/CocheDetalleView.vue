@@ -2,19 +2,19 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { getProductById } from '@/services/productService'
+import { useFavoritosStore } from '@/stores/favoritos'
 
 const route = useRoute()
+const store = useFavoritosStore()
 const coche = ref(null)
 const cargando = ref(true)
 
 onMounted(async () => {
-  // El id viene como string desde la ruta, se convierte a número
   const id = parseInt(route.params.id)
   coche.value = await getProductById(id)
   cargando.value = false
 })
 
-// Campo calculado 1: precio con IVA (21%) — mismo cálculo que TarjetaVehiculo
 const precioConIva = computed(() => {
   if (!coche.value) return ''
   return (coche.value.precio * 1.21).toLocaleString('es-ES', {
@@ -24,7 +24,6 @@ const precioConIva = computed(() => {
   })
 })
 
-// Campo calculado 2: precio financiado con descuento del 10%
 const precioFinanciado = computed(() => {
   if (!coche.value) return ''
   return (coche.value.precio * 0.90).toLocaleString('es-ES', {
@@ -33,26 +32,30 @@ const precioFinanciado = computed(() => {
     maximumFractionDigits: 0
   })
 })
+
+function toggleFavorito() {
+  if (store.esFavorito(coche.value.id)) {
+    store.eliminar(coche.value.id)
+  } else {
+    store.añadir(coche.value)
+  }
+}
 </script>
 
 <template>
   <v-container class="py-8">
 
-    <!-- Botón volver -->
     <v-btn to="/catalogo" variant="text" prepend-icon="mdi-arrow-left" class="mb-6">
       Volver al catálogo
     </v-btn>
 
-    <!-- Estado de carga -->
     <div v-if="cargando" class="d-flex justify-center py-16">
       <v-progress-circular indeterminate color="primary" size="64"></v-progress-circular>
     </div>
 
-    <!-- Contenido del vehículo -->
     <template v-else-if="coche">
       <v-row>
 
-        <!-- Columna izquierda: imagen -->
         <v-col cols="12" md="6">
           <v-img
               :src="coche.imagen || '/imgs/no-image.jpg'"
@@ -62,12 +65,10 @@ const precioFinanciado = computed(() => {
           ></v-img>
         </v-col>
 
-        <!-- Columna derecha: datos -->
         <v-col cols="12" md="6">
           <div class="text-overline text-primary mb-1">{{ coche.categoria || '—' }}</div>
           <h1 class="text-h3 font-weight-bold mb-3">{{ coche.marca }} {{ coche.modelo }}</h1>
 
-          <!-- Precios calculados -->
           <div class="mb-6">
             <div class="text-h4 text-primary font-weight-black">
               {{ precioConIva }}
@@ -79,7 +80,6 @@ const precioFinanciado = computed(() => {
             </div>
           </div>
 
-          <!-- Ficha técnica con todos los campos del JSON -->
           <v-card variant="outlined" class="mb-6">
             <v-card-title class="text-subtitle-1 font-weight-bold bg-grey-lighten-4 pa-3">
               <v-icon start>mdi-clipboard-list-outline</v-icon>
@@ -95,7 +95,6 @@ const precioFinanciado = computed(() => {
                 </template>
               </v-list-item>
               <v-divider></v-divider>
-
               <v-list-item>
                 <template #prepend><v-icon color="primary" size="20">mdi-calendar-outline</v-icon></template>
                 <v-list-item-title>Año de fabricación</v-list-item-title>
@@ -104,7 +103,6 @@ const precioFinanciado = computed(() => {
                 </template>
               </v-list-item>
               <v-divider></v-divider>
-
               <v-list-item>
                 <template #prepend><v-icon color="primary" size="20">mdi-palette-outline</v-icon></template>
                 <v-list-item-title>Color</v-list-item-title>
@@ -113,7 +111,6 @@ const precioFinanciado = computed(() => {
                 </template>
               </v-list-item>
               <v-divider></v-divider>
-
               <v-list-item>
                 <template #prepend><v-icon color="primary" size="20">mdi-car-door</v-icon></template>
                 <v-list-item-title>Número de puertas</v-list-item-title>
@@ -122,7 +119,6 @@ const precioFinanciado = computed(() => {
                 </template>
               </v-list-item>
               <v-divider></v-divider>
-
               <v-list-item>
                 <template #prepend><v-icon color="primary" size="20">mdi-ruler</v-icon></template>
                 <v-list-item-title>Dimensiones</v-list-item-title>
@@ -133,17 +129,15 @@ const precioFinanciado = computed(() => {
             </v-list>
           </v-card>
 
-          <!-- Acciones -->
           <div class="d-flex ga-3">
-            <!-- Botón favoritos: aún sin implementar, se conectará a Pinia en siguiente fase -->
             <v-btn
-                color="primary"
+                :color="store.esFavorito(coche.id) ? 'error' : 'primary'"
                 variant="elevated"
-                prepend-icon="mdi-heart-outline"
+                :prepend-icon="store.esFavorito(coche.id) ? 'mdi-heart-remove-outline' : 'mdi-heart-outline'"
                 size="large"
-                @click="$emit('añadir-favorito', coche)"
+                @click="toggleFavorito"
             >
-              Añadir a favoritos
+              {{ store.esFavorito(coche.id) ? 'Quitar de favoritos' : 'Añadir a favoritos' }}
             </v-btn>
             <v-btn
                 color="success"
@@ -159,7 +153,6 @@ const precioFinanciado = computed(() => {
       </v-row>
     </template>
 
-    <!-- Vehículo no encontrado -->
     <v-alert v-else type="error" variant="tonal" class="mt-10">
       <v-alert-title>Vehículo no encontrado</v-alert-title>
       No se ha encontrado ningún vehículo con ese identificador.

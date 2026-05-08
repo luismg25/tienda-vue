@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { useFavoritosStore } from '@/stores/favoritos'
 
 const props = defineProps({
   coche: {
@@ -8,32 +9,36 @@ const props = defineProps({
   }
 })
 
-// Precio con IVA
+const store = useFavoritosStore()
+
 const precioConIva = computed(() => {
   const total = props.coche.precio * 1.21
   return total.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
 })
 
-// Precio financiado
 const precioFinanciado = computed(() => {
   const conDescuento = props.coche.precio * 0.90
   return conDescuento.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
 })
 
-const emit = defineEmits(['añadir-favorito'])
+function toggleFavorito() {
+  if (store.esFavorito(props.coche.id)) {
+    store.eliminar(props.coche.id)
+  } else {
+    store.añadir(props.coche)
+  }
+}
 </script>
 
 <template>
   <v-card class="product-card d-flex flex-column h-100">
 
-    <!-- Imagen -->
     <v-img :src="coche.imagen" height="200" contain class="bg-white"></v-img>
 
     <v-card-item class="pb-2">
       <div class="text-overline text-primary mb-1">{{ coche.categoria }}</div>
       <v-card-title class="text-h6 pb-0">{{ coche.marca }} {{ coche.modelo }}</v-card-title>
 
-      <!-- Información -->
       <div class="d-flex align-center mt-3 mb-1">
         <v-chip size="small" color="blue-grey" variant="flat" class="mr-2">
           <v-icon start size="16">mdi-engine-outline</v-icon>
@@ -44,7 +49,6 @@ const emit = defineEmits(['añadir-favorito'])
         </v-chip>
       </div>
 
-      <!-- Precios calculados -->
       <div class="mt-4">
         <div class="text-h5 font-weight-bold text-primary">
           {{ precioConIva }}
@@ -59,7 +63,6 @@ const emit = defineEmits(['añadir-favorito'])
 
     <v-spacer></v-spacer>
 
-    <!-- Botones de acción -->
     <v-card-actions class="justify-center pa-4 border-top ga-3">
       <v-btn
           color="blue-grey"
@@ -70,12 +73,12 @@ const emit = defineEmits(['añadir-favorito'])
         Ver detalle
       </v-btn>
       <v-btn
-          color="primary"
+          :color="store.esFavorito(coche.id) ? 'error' : 'primary'"
           variant="elevated"
-          prepend-icon="mdi-heart-outline"
-          @click="emit('añadir-favorito', coche)"
+          :prepend-icon="store.esFavorito(coche.id) ? 'mdi-heart-remove-outline' : 'mdi-heart-outline'"
+          @click="toggleFavorito"
       >
-        Favoritos
+        {{ store.esFavorito(coche.id) ? 'Quitar' : 'Favoritos' }}
       </v-btn>
     </v-card-actions>
 
@@ -94,7 +97,6 @@ const emit = defineEmits(['añadir-favorito'])
 .border-top {
   border-top: 1px solid #eeeeee;
 }
-
 .ga-3 {
   gap: 12px;
 }

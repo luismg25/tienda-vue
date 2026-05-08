@@ -8,13 +8,10 @@ defineProps({
     required: true
   }
 })
-
-// Emite el evento de favorito
-const emit = defineEmits(['añadir-favorito'])
 </script>
 
 <template>
-  <!-- Tablero de productos -->
+  <!-- Productos -->
   <div v-if="coches.length > 0" class="d-flex flex-wrap justify-center ga-6">
     <TarjetaProducto
         v-for="coche in coches"
@@ -24,7 +21,7 @@ const emit = defineEmits(['añadir-favorito'])
     />
   </div>
 
-  <!-- Mensaje sin resultados -->
+  <!-- Sin productos -->
   <v-sheet v-else class="text-center py-16 bg-transparent d-flex flex-column align-center">
     <v-icon size="80" color="grey-lighten-1" class="mb-4">mdi-car-off</v-icon>
     <h3 class="text-h5 font-weight-bold text-grey-darken-2">No hay vehículos disponibles</h3>
