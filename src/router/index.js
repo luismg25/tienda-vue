@@ -9,7 +9,7 @@ const router = createRouter({
         { path: '/catalogo', name: 'catalogo', component: CatalogoView },
         { path: '/catalogo/:id', name: 'detalle', component: () => import('../views/CocheDetalleView.vue') },
         { path: '/favoritos', name: 'favoritos', component: () => import('../views/FavoritosView.vue') },
-        { path: '/contacto', name: 'contacto', component: () => import('../views/HomeView.vue') }
+        { path: '/contacto', name: 'contacto', component: () => import('../views/ContactoView.vue') }
     ]
 })
 

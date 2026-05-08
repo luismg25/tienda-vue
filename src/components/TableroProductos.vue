@@ -17,7 +17,6 @@ defineProps({
         v-for="coche in coches"
         :key="coche.id"
         :coche="coche"
-        @añadir-favorito="emit('añadir-favorito', $event)"
     />
   </div>
 

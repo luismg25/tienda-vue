@@ -8,7 +8,11 @@ const props = defineProps({
   },
   precioMaximoGlobal: {
     type: Number,
-    default: 200000
+    default: 150000
+  },
+  mostrarOrdenNivel: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -36,26 +40,36 @@ const COLOR_MAP = {
 const searchQuery    = ref('')
 const marcaSelected  = ref('Todas')
 const precioMaximo   = ref(props.precioMaximoGlobal)
-const ordenSelected  = ref('ninguno')
+const ordenSelected  = ref(props.mostrarOrdenNivel ? 'nivelDesc' : 'ninguno')
 const motoresActivos = ref(GRUPOS_MOTOR.map(g => g.label))
-// null = sin filtro de color (todos); array vacío no se usa
 const coloresActivos = ref(null)
 
-const opcionesOrden = [
-  { title: 'Sin ordenar',           value: 'ninguno'   },
-  { title: 'Precio: menor a mayor', value: 'precioAsc' },
-  { title: 'Precio: mayor a menor', value: 'precioDesc'},
-  { title: 'Año: más reciente',     value: 'añoDesc'   },
-  { title: 'Año: más antiguo',      value: 'añoAsc'    },
+const opcionesOrdenBase = [
+  { title: 'Precio: menor a mayor', value: 'precioAsc'  },
+  { title: 'Precio: mayor a menor', value: 'precioDesc' },
+  { title: 'Año: más reciente',     value: 'añoDesc'    },
+  { title: 'Año: más antiguo',      value: 'añoAsc'     },
 ]
 
+const opcionesOrdenNivel = [
+  { title: 'Valoración: mayor a menor', value: 'nivelDesc' },
+  { title: 'Valoración: menor a mayor', value: 'nivelAsc'  },
+  ...opcionesOrdenBase
+]
+
+const opcionesOrdenCatalogo = [
+  { title: 'Sin ordenar', value: 'ninguno' },
+  ...opcionesOrdenBase
+]
+
+const opcionesOrden = props.mostrarOrdenNivel ? opcionesOrdenNivel : opcionesOrdenCatalogo
+
+// Colores
 function toggleColor(color) {
   if (coloresActivos.value === null) {
-    // Primer click: activa solo ese color
     coloresActivos.value = [color]
   } else if (coloresActivos.value.includes(color)) {
     const nuevos = coloresActivos.value.filter(c => c !== color)
-    // Si quedan 0 seleccionados, volvemos a "todos"
     coloresActivos.value = nuevos.length === 0 ? null : nuevos
   } else {
     coloresActivos.value = [...coloresActivos.value, color]
@@ -83,17 +97,21 @@ watch(
         precioMaximo: precioMaximo.value,
         orden:        ordenSelected.value,
         motores:      valoresMotor,
-        colores:      coloresActivos.value, // null = sin filtro
+        colores:      coloresActivos.value,
       })
     },
     { deep: true }
 )
 
+watch(() => props.precioMaximoGlobal, (nuevoMaximo) => {
+  precioMaximo.value = nuevoMaximo
+}, { immediate: true })
+
 function limpiar() {
   searchQuery.value    = ''
   marcaSelected.value  = 'Todas'
   precioMaximo.value   = props.precioMaximoGlobal
-  ordenSelected.value  = 'ninguno'
+  ordenSelected.value  = props.mostrarOrdenNivel ? 'nivelDesc' : 'ninguno'
   motoresActivos.value = GRUPOS_MOTOR.map(g => g.label)
   coloresActivos.value = null
 }
@@ -221,7 +239,6 @@ defineExpose({ limpiar })
   grid-template-columns: repeat(4, 36px);
   gap: 10px;
 }
-
 .color-chip {
   width: 36px;
   height: 36px;

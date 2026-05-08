@@ -193,5 +193,70 @@
     "dimensiones": "4794 x 1887 x 1393 mm",
     "num_puertas": 2,
     "imagen": "https://images.carprices.com/pricebooks_data/usa/colorized/2024/BMW/View2/M4_Competition_Coupe/xDrive/24DC_C4H.png"
+  },
+  {
+    "id": 16,
+    "marca": "BMW",
+    "modelo": "X5",
+    "categoria": "SUVs",
+    "precio": 78000,
+    "motor": "Híbrido Enchufable",
+    "año_fabricacion": 2024,
+    "color": "Negro",
+    "dimensiones": "4922 x 2004 x 1745 mm",
+    "num_puertas": 5,
+    "imagen": "https://cms.rsamotorsports.com/uploads/23_Bmw_X5_F15_2013_2018_02ee1e3a51.webp"
+  },
+  {
+    "id": 17,
+    "marca": "Mercedes-Benz",
+    "modelo": "Clase A",
+    "categoria": "Compactos",
+    "precio": 36500,
+    "motor": "Gasolina",
+    "año_fabricacion": 2023,
+    "color": "Azul",
+    "dimensiones": "4419 x 1796 x 1433 mm",
+    "num_puertas": 5,
+    "imagen": "https://caetano.es/site/uploads/sites/38/2024/09/clase-a-phev.png"
+  },
+  {
+    "id": 18,
+    "marca": "Cupra",
+    "modelo": "Formentor",
+    "categoria": "SUVs",
+    "precio": 42000,
+    "motor": "Híbrido Enchufable",
+    "año_fabricacion": 2024,
+    "color": "Gris",
+    "dimensiones": "4450 x 1839 x 1511 mm",
+    "num_puertas": 5,
+    "imagen": "https://www.cupraofficial.es/content/dam/public/cupra-website/cars/formentor-new/trim-table/cupra-formentor-2025-graphene-grey-car-body-design-details.png"
+  },
+  {
+    "id": 19,
+    "marca": "Dacia",
+    "modelo": "Sandero",
+    "categoria": "Compactos",
+    "precio": 14500,
+    "motor": "Gasolina",
+    "año_fabricacion": 2024,
+    "color": "Blanco",
+    "dimensiones": "4088 x 1848 x 1499 mm",
+    "num_puertas": 5,
+    "imagen": "https://rentingfinders.com/wp-content/uploads/2025/05/dacia-sandero-stepway-blanco-glaciar-expression-go.png"
+  },
+  {
+    "id": 20,
+    "marca": "Fiat",
+    "modelo": "500e",
+    "categoria": "Compactos",
+    "precio": 29900,
+    "motor": "Eléctrico",
+    "año_fabricacion": 2023,
+    "color": "Azul",
+    "dimensiones": "3632 x 1683 x 1527 mm",
+    "num_puertas": 3,
+    "imagen": "https://get-moba.com/app/uploads/2024/01/fiat-500-electrique-1-removebg-preview-1-1.png"
   }
 ]

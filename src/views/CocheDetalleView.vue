@@ -3,11 +3,13 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { getProductById } from '@/services/productService'
 import { useFavoritosStore } from '@/stores/favoritos'
+import PopupNivel from '@/components/PopupNivel.vue'
 
 const route = useRoute()
 const store = useFavoritosStore()
 const coche = ref(null)
 const cargando = ref(true)
+const popupVisible = ref(false)
 
 onMounted(async () => {
   const id = parseInt(route.params.id)
@@ -18,32 +20,45 @@ onMounted(async () => {
 const precioConIva = computed(() => {
   if (!coche.value) return ''
   return (coche.value.precio * 1.21).toLocaleString('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-    maximumFractionDigits: 0
+    style: 'currency', currency: 'EUR', maximumFractionDigits: 0
   })
 })
 
 const precioFinanciado = computed(() => {
   if (!coche.value) return ''
   return (coche.value.precio * 0.90).toLocaleString('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-    maximumFractionDigits: 0
+    style: 'currency', currency: 'EUR', maximumFractionDigits: 0
   })
 })
 
-function toggleFavorito() {
-  if (store.esFavorito(coche.value.id)) {
+const esFavorito = computed(() => coche.value ? store.esFavorito(coche.value.id) : false)
+
+function handleFavorito() {
+  if (esFavorito.value) {
     store.eliminar(coche.value.id)
   } else {
-    store.añadir(coche.value)
+    popupVisible.value = true
   }
+}
+
+function onConfirmar({ coche: c, nivel }) {
+  store.añadir(c, nivel)
+  popupVisible.value = false
+}
+
+function onCancelar() {
+  popupVisible.value = false
 }
 </script>
 
 <template>
   <v-container class="py-8">
+
+    <PopupNivel
+        :coche="popupVisible ? coche : null"
+        @confirmar="onConfirmar"
+        @cancelar="onCancelar"
+    />
 
     <v-btn to="/catalogo" variant="text" prepend-icon="mdi-arrow-left" class="mb-6">
       Volver al catálogo
@@ -60,7 +75,7 @@ function toggleFavorito() {
           <v-img
               :src="coche.imagen || '/imgs/no-image.jpg'"
               height="400"
-              cover
+              contain
               class="rounded-lg elevation-2 bg-grey-lighten-3"
           ></v-img>
         </v-col>
@@ -90,54 +105,44 @@ function toggleFavorito() {
               <v-list-item>
                 <template #prepend><v-icon color="primary" size="20">mdi-engine-outline</v-icon></template>
                 <v-list-item-title>Motor</v-list-item-title>
-                <template #append>
-                  <span class="text-body-2 font-weight-medium">{{ coche.motor || '—' }}</span>
-                </template>
+                <template #append><span class="text-body-2 font-weight-medium">{{ coche.motor || '—' }}</span></template>
               </v-list-item>
               <v-divider></v-divider>
               <v-list-item>
                 <template #prepend><v-icon color="primary" size="20">mdi-calendar-outline</v-icon></template>
                 <v-list-item-title>Año de fabricación</v-list-item-title>
-                <template #append>
-                  <span class="text-body-2 font-weight-medium">{{ coche.año_fabricacion || '—' }}</span>
-                </template>
+                <template #append><span class="text-body-2 font-weight-medium">{{ coche.año_fabricacion || '—' }}</span></template>
               </v-list-item>
               <v-divider></v-divider>
               <v-list-item>
                 <template #prepend><v-icon color="primary" size="20">mdi-palette-outline</v-icon></template>
                 <v-list-item-title>Color</v-list-item-title>
-                <template #append>
-                  <span class="text-body-2 font-weight-medium">{{ coche.color || '—' }}</span>
-                </template>
+                <template #append><span class="text-body-2 font-weight-medium">{{ coche.color || '—' }}</span></template>
               </v-list-item>
               <v-divider></v-divider>
               <v-list-item>
                 <template #prepend><v-icon color="primary" size="20">mdi-car-door</v-icon></template>
                 <v-list-item-title>Número de puertas</v-list-item-title>
-                <template #append>
-                  <span class="text-body-2 font-weight-medium">{{ coche.num_puertas || '—' }}</span>
-                </template>
+                <template #append><span class="text-body-2 font-weight-medium">{{ coche.num_puertas || '—' }}</span></template>
               </v-list-item>
               <v-divider></v-divider>
               <v-list-item>
                 <template #prepend><v-icon color="primary" size="20">mdi-ruler</v-icon></template>
                 <v-list-item-title>Dimensiones</v-list-item-title>
-                <template #append>
-                  <span class="text-body-2 font-weight-medium">{{ coche.dimensiones || '—' }}</span>
-                </template>
+                <template #append><span class="text-body-2 font-weight-medium">{{ coche.dimensiones || '—' }}</span></template>
               </v-list-item>
             </v-list>
           </v-card>
 
           <div class="d-flex ga-3">
             <v-btn
-                :color="store.esFavorito(coche.id) ? 'error' : 'primary'"
+                :color="esFavorito ? 'error' : 'primary'"
                 variant="elevated"
-                :prepend-icon="store.esFavorito(coche.id) ? 'mdi-heart-remove-outline' : 'mdi-heart-outline'"
+                :prepend-icon="esFavorito ? 'mdi-heart-remove-outline' : 'mdi-heart-outline'"
                 size="large"
-                @click="toggleFavorito"
+                @click="handleFavorito"
             >
-              {{ store.esFavorito(coche.id) ? 'Quitar de favoritos' : 'Añadir a favoritos' }}
+              {{ esFavorito ? 'Quitar de favoritos' : 'Añadir a favoritos' }}
             </v-btn>
             <v-btn
                 color="success"
@@ -162,7 +167,5 @@ function toggleFavorito() {
 </template>
 
 <style scoped>
-.ga-3 {
-  gap: 12px;
-}
+.ga-3 { gap: 12px; }
 </style>

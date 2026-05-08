@@ -7,7 +7,7 @@ import { RouterView } from 'vue-router'
     <!-- CABECERA -->
     <v-app-bar color="primary" elevation="3">
       <v-btn icon to="/">
-        <v-icon>mdi-car-sports</v-icon>
+        <v-icon size="32" color="green-accent-2">mdi-car-sports</v-icon>
       </v-btn>
 
       <v-app-bar-title class="font-weight-bold">

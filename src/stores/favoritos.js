@@ -4,9 +4,9 @@ import { ref } from 'vue'
 export const useFavoritosStore = defineStore('favoritos', () => {
     const favoritos = ref([])
 
-    function añadir(coche) {
+    function añadir(coche, nivel = 3) {
         if (!favoritos.value.find(f => f.id === coche.id)) {
-            favoritos.value.push({ ...coche, nivel: 3 })
+            favoritos.value.push({ ...coche, nivel })
         }
     }
 
